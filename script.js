@@ -4,14 +4,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // === 1. Element Selection & State ===
     const enContent = document.getElementById('english-content');
     const idContent = document.getElementById('indonesian-content');
-    const footerEn = document.getElementById('footer-en'); // Tambah seleksi footer EN
-    const footerId = document.getElementById('footer-id'); // Tambah seleksi footer ID
+    const footerEn = document.getElementById('footer-en'); 
+    const footerId = document.getElementById('footer-id'); 
     const fadeElements = document.querySelectorAll('.fade-item');
 
     // Language Toggles (Desktop & Mobile)
     const langToggleDesktop = document.getElementById('lang-toggle-desktop');
-    const langToggleMobile = document.getElementById('lang-toggle-mobile');
-
+    const langToggleMobile = document.getElementById('lang-toggle-mobile'); // Dipertahankan untuk kontrol
+    
     // Mobile Menu Elements
     const hamburgerBtn = document.getElementById('hamburger-btn');
     const closeMenuBtn = document.getElementById('close-menu-btn');
@@ -22,7 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Mobile Navigation Links
     const navLinksMobile = mobileMenu.querySelectorAll('a');
     
-    let isEnglish = true; 
+    // PERUBAHAN UTAMA: Default menjadi Bahasa Indonesia (false)
+    let isEnglish = false; 
     
     // === 2. Language Toggle Functionality ===
 
@@ -38,37 +39,53 @@ document.addEventListener('DOMContentLoaded', () => {
         // Update Desktop Links
         navLinksDesktop.forEach((link, index) => {
             link.textContent = texts[index];
+            // Update href untuk memastikan navigasi ke anchor yang benar
+            if (isEng) {
+                link.setAttribute('href', link.getAttribute('href').replace('-id', ''));
+            } else {
+                 if (!link.getAttribute('href').includes('-id')) {
+                    link.setAttribute('href', link.getAttribute('href') + '-id');
+                }
+            }
         });
 
         // Update Mobile Links
         navLinksMobile.forEach((link, index) => {
-            // Pastikan tidak mengubah teks tombol language toggle
             if (index < texts.length) {
                 link.textContent = texts[index];
+                 // Update href untuk mobile
+                if (isEng) {
+                    link.setAttribute('href', link.getAttribute('href').replace('-id', ''));
+                } else {
+                     if (!link.getAttribute('href').includes('-id')) {
+                        link.setAttribute('href', link.getAttribute('href') + '-id');
+                    }
+                }
             }
         });
     };
 
     const updateLanguageContent = (isEng) => {
         if (isEng) {
+            // Konten English aktif
             enContent.classList.remove('hidden');
             idContent.classList.add('hidden');
-            // KONTROL FOOTER
             if (footerEn) footerEn.classList.remove('hidden');
             if (footerId) footerId.classList.add('hidden');
         } else {
+            // Konten Indonesia aktif
             enContent.classList.add('hidden');
             idContent.classList.remove('hidden');
-            // KONTROL FOOTER
             if (footerEn) footerEn.classList.add('hidden');
             if (footerId) footerId.classList.remove('hidden');
         }
         
+        // Update teks tombol
         const btnText = isEng ? 'EN / ID' : 'ID / EN';
         if (langToggleDesktop) langToggleDesktop.textContent = btnText;
         if (langToggleMobile) langToggleMobile.textContent = btnText;
         
-        // Panggil fungsi pembaruan teks navigasi
+        // Panggil fungsi pembaruan teks navigasi dan href
         updateNavText(isEng);
 
         observeElements();
@@ -82,9 +99,10 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     if (langToggleDesktop) langToggleDesktop.addEventListener('click', toggleLanguage);
-    if (langToggleMobile) langToggleMobile.addEventListener('click', toggleLanguage);
+    // Tombol mobile sekarang berada di luar menu, jadi listener-nya dipertahankan
+    if (langToggleMobile) langToggleMobile.addEventListener('click', toggleLanguage); 
 
-    // === 3. Mobile Hamburger Menu Functionality ===
+    // === 3. Mobile Hamburger Menu Functionality (Unchanged) ===
     const toggleMenu = () => {
         mobileMenu.classList.toggle('open');
     };
@@ -180,31 +198,26 @@ document.addEventListener('DOMContentLoaded', () => {
             if (href.includes('-anchor')) {
                 e.preventDefault();
                 
-                // Jika bahasa Indonesia aktif, kita perlu mengarahkan ke anchor ID
-                let targetId = href.substring(1);
-                if (!isEnglish && targetId.includes('-anchor') && !targetId.endsWith('-id')) {
-                    targetId = targetId + '-id';
-                }
+                // Logika ini disederhanakan karena href sudah disesuaikan oleh updateNavText
+                const targetId = href.substring(1);
                 
                 const targetElement = document.getElementById(targetId);
 
                 if (targetElement) {
                     const headerHeight = document.querySelector('header').offsetHeight;
                     
-                    // Scroll to the element position minus the header height
                     window.scrollTo({
                         top: targetElement.offsetTop - headerHeight,
                         behavior: 'smooth'
                     });
                 }
                 
-                // Pastikan menu mobile tertutup jika di klik
                 mobileMenu.classList.remove('open');
             }
         });
     });
 
-    // Initial calls
-    updateLanguageContent(isEnglish);
+    // Initial calls: Bahasa Indonesia adalah default (isEnglish = false)
+    updateLanguageContent(isEnglish); 
     observeElements();
 });
