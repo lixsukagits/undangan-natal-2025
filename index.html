@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Telkom 2 Medan Christmas Invitation | Undangan Natal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-red': '#B91C1C', 
+                        'secondary-green': '#059669', 
+                        'accent-gold': '#FCD34D', 
+                        'winter-white': '#F9FAFB', 
+                        'text-dark': '#1F2937', 
+                        'snow-blue': '#BFDBFE', 
+                    },
+                    fontFamily: {
+                        'serif-title': ['Playfair Display', 'serif'],
+                        'sans-body': ['Roboto', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Roboto:wght@400;500;700&display=swap');
+        
+        .christmas-pattern {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"150\" height=\"150\" viewBox=\"0 0 100 100\"><circle fill=\"%23F3F4F6\" cx=\"15\" cy=\"15\" r=\"3\"/><path fill=\"%23F3F4F6\" d=\"M50 80 L60 70 L40 70 Z\" opacity=\"0.7\"/><rect fill=\"%23E5E7EB\" x=\"80\" y=\"20\" width=\"5\" height=\"5\" rx=\"1\"/></svg>');
+            background-size: 100px;
+            background-repeat: repeat;
+        }
+
+        .fade-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 0.8s ease-out;
+        }
+
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%); 
+        }
+        #mobile-menu.open {
+            transform: translateX(0); 
+        }
+        
+        /* FIX: Offset Navigasi (Untuk memastikan anchor berada di bawah fixed header) */
+        .section-anchor {
+            padding-top: 80px; /* Jarak yang cukup untuk menampung navbar */
+            margin-top: -80px; /* Offset balik agar padding tidak mengubah tata letak */
+        }
+    </style>
+</head>
+<body class="bg-winter-white font-sans-body text-text-dark antialiased">
+
+    <header class="sticky top-0 bg-primary-red shadow-xl z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-xl sm:text-2xl font-serif-title font-bold text-accent-gold">SMK Telkom 2 Medan</h1>
+            
+            <nav class="hidden md:flex space-x-6 items-center">
+                <a href="#event-details-anchor" class="text-white hover:text-accent-gold transition">Details</a>
+                <a href="#guest-star-anchor" class="text-white hover:text-accent-gold transition">Guest Star</a>
+                <a href="#posters-anchor" class="text-white hover:text-accent-gold transition">Posters</a>
+                <button id="lang-toggle-desktop" class="px-4 py-2 rounded-full bg-accent-gold text-primary-red hover:bg-yellow-400 font-semibold shadow-md">
+                    EN / ID
+                </button>
+            </nav>
+            
+            <button id="hamburger-btn" class="md:hidden text-white text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="fixed top-0 right-0 h-full w-64 bg-primary-red p-6 shadow-2xl md:hidden z-50">
+            <button id="close-menu-btn" class="absolute top-4 right-4 text-white text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <nav class="mt-12 space-y-4 flex flex-col">
+                <a href="#event-details-anchor" class="text-white text-lg hover:text-accent-gold transition border-b border-white/20 pb-2">Details</a>
+                <a href="#guest-star-anchor" class="text-white text-lg hover:text-accent-gold transition border-b border-white/20 pb-2">Guest Star</a>
+                <a href="#posters-anchor" class="text-white text-lg hover:text-accent-gold transition border-b border-white/20 pb-2">Posters</a>
+                <button id="lang-toggle-mobile" class="mt-4 px-4 py-2 rounded-full bg-accent-gold text-primary-red hover:bg-yellow-400 font-semibold shadow-md">
+                    EN / ID
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto christmas-pattern overflow-hidden">
+
+        <div id="english-content" class="px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-20">
+            <section class="text-center space-y-4 fade-item relative p-8 bg-snow-blue/20 rounded-xl shadow-lg border border-snow-blue">
+                <i class="fas fa-gift text-3xl text-primary-red absolute top-4 left-4 transform rotate-12 hidden sm:block"></i>
+                <i class="fas fa-tree text-3xl text-secondary-green absolute top-4 right-4 transform -rotate-12 hidden sm:block"></i>
+
+                <p class="text-secondary-green text-lg font-medium">A Season of Hope and Joy</p>
+                <h2 class="text-5xl sm:text-6xl lg:text-7xl font-serif-title font-extrabold text-primary-red tracking-tight leading-tight">
+                    JOYFUL CHRISTMAS SERVICE 2025
+                </h2>
+                <h3 class="text-xl sm:text-2xl text-text-dark font-light max-w-4xl mx-auto mb-8">
+                    SMK Telkom 2 Medan cordially invites you to the annual Christmas Service.
+                </h3>
+                
+                <div class="mt-8 bg-white/70 p-4 rounded-xl shadow-md border border-gray-100 mx-auto max-w-md">
+                    <p class="text-lg font-bold text-primary-red mb-2">The Event Starts In:</p>
+                    <div id="countdown-en" class="flex justify-center space-x-4 text-2xl sm:text-3xl font-mono font-extrabold text-secondary-green">
+                        Loading Countdown...
+                    </div>
+                </div>
+
+            </section>
+            
+            <a id="event-details-anchor" class="section-anchor"></a>
+            <section id="event-details" class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center bg-white p-6 md:p-10 rounded-2xl shadow-xl border border-gray-100 fade-item">
+                <div class="space-y-2 pb-4 md:pb-0 border-b md:border-b-0 md:border-r border-gray-200">
+                    <p class="text-4xl sm:text-5xl font-serif-title font-extrabold text-primary-red">25</p>
+                    <p class="text-lg font-bold text-text-dark">DECEMBER 2025</p>
+                    <p class="text-sm text-text-dark">Thursday</p>
+                </div>
+                <div class="space-y-2 pb-4 md:pb-0 border-b md:border-b-0 md:border-r border-gray-200">
+                    <p class="text-xl font-bold text-secondary-green">TIME</p>
+                    <p class="text-lg font-medium text-text-dark">09:30 AM WIB</p>
+                    <p class="text-lg font-medium text-text-dark">09:30 PM WIB</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-xl font-bold text-secondary-green">LOCATION</p>
+                    <p class="text-lg font-medium text-text-dark">GIIK - Poipet, Kingdom of Cambodia</p>
+                    <p class="text-sm text-text-dark mt-1">Venue: Poipet (Gelora Pak Min)</p>
+                </div>
+            </section>
+            
+            <a id="guest-star-anchor" class="section-anchor"></a>
+            <section id="guest-star" class="text-center space-y-8 p-10 bg-secondary-green/10 rounded-2xl shadow-2xl border-4 border-secondary-green fade-item relative">
+                <i class="fas fa-star text-4xl text-accent-gold absolute top-2 left-1/4 transform -translate-x-1/2"></i>
+                <i class="fas fa-bell text-4xl text-primary-red absolute top-10 right-1/4 transform translate-x-1/2"></i>
+
+                <h4 class="text-4xl font-serif-title font-extrabold text-primary-red border-b-4 border-accent-gold inline-block pb-2">Special Guest Star</h4>
+                
+                <div class="mx-auto w-48 h-48 sm:w-64 sm:h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-8 border-accent-gold shadow-2xl transition transform hover:scale-105">
+                    <img src="./assets/bintang tamu.jpg" alt="Rendy Kjaernett" class="object-cover w-full h-full">
+                </div>
+                
+                <p class="text-3xl sm:text-4xl font-bold text-primary-red">Mr. Rendy Kjaernett</p>
+                <p class="text-lg text-text-dark">Indonesian actor, model, and pastor</p>
+            </section>
+
+            <a id="posters-anchor" class="section-anchor"></a>
+            <section id="posters" class="pt-10 space-y-10">
+                <h4 class="text-4xl font-serif-title font-bold text-secondary-green text-center fade-item">Theme and Invitation Posters</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-4 bg-white p-6 rounded-xl shadow-lg border border-gray-100 fade-item">
+                        <h5 class="text-2xl font-semibold text-secondary-green">Official Theme Poster</h5>
+                        <div class="border-4 border-accent-gold rounded-lg shadow-xl overflow-hidden">
+                            <img src="./assets/poster1.jpg" alt="PGI KWI Christmas Theme Poster" class="w-full h-auto">
+                        </div>
+                        <p class="text-xl font-bold text-primary-red">"GOD IS PRESENT TO SAVE THE FAMILY"</p>
+                        <p class="text-base text-text-dark">(Based on Matthew 1:21-24)</p>
+                    </div>
+                    <div class="space-y-4 bg-white p-6 rounded-xl shadow-lg border border-gray-100 fade-item">
+                        <h5 class="text-2xl font-semibold text-primary-red">General Invitation</h5>
+                        <div class="border-4 border-accent-gold rounded-lg shadow-xl overflow-hidden">
+                            <img src="./assets/poster 2.jpg" alt="GIIK Poipet Christmas Invitation" class="w-full h-auto">
+                        </div>
+                        <p class="text-xl font-bold text-secondary-green">Merry Christmas from GIIK Poipet!</p>
+                        <p class="text-base text-text-dark">We look forward to celebrating this joyful moment with you!</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div id="indonesian-content" class="px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-20 hidden">
+            <section class="text-center space-y-4 fade-item relative p-8 bg-snow-blue/20 rounded-xl shadow-lg border border-snow-blue">
+                <i class="fas fa-holly-berry text-3xl text-primary-red absolute bottom-4 left-4 hidden sm:block"></i>
+                <i class="fas fa-sleigh text-3xl text-secondary-green absolute bottom-4 right-4 hidden sm:block"></i>
+
+                <p class="text-secondary-green text-lg font-medium">Musim Pengharapan dan Sukacita</p>
+                <h2 class="text-5xl sm:text-6xl lg:text-7xl font-serif-title font-extrabold text-primary-red tracking-tight leading-none">
+                    IBADAH NATAL PENUH SUKACITA 2025
+                </h2>
+                <h3 class="text-xl sm:text-2xl text-text-dark font-light max-w-4xl mx-auto mb-8">
+                    SMK Telkom 2 Medan dengan hormat mengundang Anda ke Ibadah Natal tahunan.
+                </h3>
+                
+                <div class="mt-8 bg-white/70 p-4 rounded-xl shadow-md border border-gray-100 mx-auto max-w-md">
+                    <p class="text-lg font-bold text-primary-red mb-2">Acara Dimulai Dalam:</p>
+                    <div id="countdown-id" class="flex justify-center space-x-4 text-2xl sm:text-3xl font-mono font-extrabold text-secondary-green">
+                        Memuat Hitung Mundur...
+                    </div>
+                </div>
+            </section>
+            
+            <a id="event-details-anchor-id" class="section-anchor"></a>
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center bg-white p-6 md:p-10 rounded-2xl shadow-xl border border-gray-100 fade-item">
+                
+                <div class="space-y-2 pb-4 md:pb-0 border-b md:border-b-0 md:border-r border-gray-200">
+                    <p class="text-4xl sm:text-5xl font-serif-title font-extrabold text-primary-red">25</p>
+                    <p class="text-lg font-bold text-text-dark">DESEMBER 2025</p>
+                    <p class="text-sm text-text-dark">Kamis</p>
+                </div>
+                
+                <div class="space-y-2 pb-4 md:pb-0 border-b md:border-b-0 md:border-r border-gray-200">
+                    <p class="text-xl font-bold text-secondary-green">WAKTU</p>
+                    <p class="text-lg font-medium text-text-dark">09.30 WIB</p>
+                    <p class="text-lg font-medium text-text-dark">21.30 WIB</p>
+                </div>
+                
+                <div class="space-y-2">
+                    <p class="text-xl font-bold text-secondary-green">LOKASI</p>
+                    <p class="text-lg font-medium text-text-dark">GIIK - Poipet, Kerajaan Kamboja</p>
+                    <p class="text-sm text-text-dark mt-1">Tempat: Poipet (Gelora Pak Min)</p>
+                </div>
+            </section>
+            
+            <a id="guest-star-anchor-id" class="section-anchor"></a>
+            <section class="text-center space-y-8 p-10 bg-secondary-green/10 rounded-2xl shadow-2xl border-4 border-secondary-green fade-item relative">
+                <i class="fas fa-star text-4xl text-accent-gold absolute top-2 left-1/4 transform -translate-x-1/2"></i>
+                <i class="fas fa-bell text-4xl text-primary-red absolute top-10 right-1/4 transform translate-x-1/2"></i>
+                
+                <h4 class="text-4xl font-serif-title font-extrabold text-primary-red border-b-4 border-accent-gold inline-block pb-2">Bintang Tamu Spesial</h4>
+                
+                <div class="mx-auto w-48 h-48 sm:w-64 sm:h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-8 border-accent-gold shadow-2xl transition transform hover:scale-105">
+                    <img src="./assets/bintang tamu.jpg" alt="Rendy Kjaernett" class="object-cover w-full h-full">
+                </div>
+                
+                <p class="text-3xl sm:text-4xl font-bold text-primary-red">Bapak Rendy Kjaernett</p>
+                <p class="text-lg text-text-dark">Aktor, model, dan pendeta Indonesia</p>
+            </section>
+
+            <a id="posters-anchor-id" class="section-anchor"></a>
+            <section class="pt-10 space-y-10">
+                <h4 class="text-4xl font-serif-title font-bold text-secondary-green text-center fade-item">Poster Tema dan Undangan</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-4 bg-white p-6 rounded-xl shadow-lg border border-gray-100 fade-item">
+                        <h5 class="text-2xl font-semibold text-secondary-green">Poster Tema Resmi</h5>
+                        <div class="border-4 border-accent-gold rounded-lg shadow-xl overflow-hidden">
+                            <img src="./assets/poster1.jpg" alt="Poster Tema Natal PGI KWI" class="w-full h-auto">
+                        </div>
+                        <p class="text-xl font-bold text-primary-red">"ALLAH HADIR UNTUK MENYELAMATKAN KELUARGA"</p>
+                        <p class="text-base text-text-dark">(Bdk. Matius 1:21-24)</p>
+                    </div>
+                    <div class="space-y-4 bg-white p-6 rounded-xl shadow-lg border border-gray-100 fade-item">
+                        <h5 class="text-2xl font-semibold text-primary-red">Undangan Umum</h5>
+                        <div class="border-4 border-accent-gold rounded-lg shadow-xl overflow-hidden">
+                            <img src="./assets/poster 2.jpg" alt="Undangan Natal GIIK Poipet" class="w-full h-auto">
+                        </div>
+                        <p class="text-xl font-bold text-secondary-green">Selamat Natal dari GIIK Poipet!</p>
+                        <p class="text-base text-text-dark">Salam Damai Sejahtera dalam kasih Tuhan Yesus Kristus.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="bg-secondary-green mt-16 py-8 text-white">
+        <div id="footer-en" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <div class="space-y-2">
+                <h5 class="text-lg font-serif-title font-bold text-accent-gold border-b border-white/30 pb-1 mb-2">SMK Telkom 2 Medan</h5>
+                <p class="text-sm">Inviting all students and faculty to share the Christmas joy.</p>
+                <p class="text-sm">Merry Christmas 2025!</p>
+            </div>
+            <div class="space-y-2">
+                <h5 class="text-lg font-serif-title font-bold text-accent-gold border-b border-white/30 pb-1 mb-2">Event Venue</h5>
+                <p class="text-sm">Gereja Interdenominasi Indonesia di Kamboja</p>
+                <p class="text-sm">Poipet (Gelora Pak Min)</p>
+            </div>
+            <div class="space-y-2">
+                <h5 class="text-lg font-serif-title font-bold text-accent-gold border-b border-white/30 pb-1 mb-2">Connect</h5>
+                <p class="text-sm">Email: <a href="mailto:info@smktelkom2medan.sch.id" class="hover:underline">info@smktelkom2medan.sch.id</a></p>
+                <p class="text-sm">Organized by: <span class="font-bold">OSIS SMK Telkom 2 Medan</span></p>
+            </div>
+            
+            <div class="text-center mt-6 pt-4 border-t border-white/30 text-xs col-span-full">
+                &copy; 2025 SMK Telkom 2 Medan. All rights reserved.
+            </div>
+        </div>
+        
+        <div id="footer-id" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left hidden">
+            <div class="space-y-2">
+                <h5 class="text-lg font-serif-title font-bold text-accent-gold border-b border-white/30 pb-1 mb-2">SMK Telkom 2 Medan</h5>
+                <p class="text-sm">Mengundang seluruh siswa/i dan staf untuk berbagi sukacita Natal.</p>
+                <p class="text-sm">Selamat Natal 2025!</p>
+            </div>
+            <div class="space-y-2">
+                <h5 class="text-lg font-serif-title font-bold text-accent-gold border-b border-white/30 pb-1 mb-2">Lokasi Acara</h5>
+                <p class="text-sm">Gereja Interdenominasi Indonesia di Kamboja</p>
+                <p class="text-sm">Poipet (Gelora Pak Min)</p>
+            </div>
+            <div class="space-y-2">
+                <h5 class="text-lg font-serif-title font-bold text-accent-gold border-b border-white/30 pb-1 mb-2">Hubungi Kami</h5>
+                <p class="text-sm">Email: <a href="mailto:info@smktelkom2medan.sch.id" class="hover:underline">info@smktelkom2medan.sch.id</a></p>
+                <p class="text-sm">Diselenggarakan oleh: <span class="font-bold">OSIS SMK Telkom 2 Medan</span></p>
+            </div>
+            
+            <div class="text-center mt-6 pt-4 border-t border-white/30 text-xs col-span-full">
+                &copy; 2025 SMK Telkom 2 Medan. Hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
